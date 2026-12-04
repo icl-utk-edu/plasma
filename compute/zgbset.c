@@ -65,7 +65,7 @@ void plasma_zgbset(int m, int n, int kl, int ku,
         for(; extraupper > 0; extraupper--)
         {
             cornerJ = n-extraupper;
-            plasma_zlaset(PlasmaGeneral,1,extraupper,0,0,pA+lda*cornerJ,lda+1);
+            plasma_zlaset(PlasmaGeneral,1,extraupper,0,0,pA+(size_t)lda*cornerJ,lda+1);
         }
         if(m>n+kl) // m strictly greater
         // clears a "tail" on bottom right below diagonal
@@ -75,7 +75,7 @@ void plasma_zgbset(int m, int n, int kl, int ku,
         // m > n+kl
         {
             plasma_zlaset(PlasmaGeneral, (m-n)-kl, 1, 0, 0,
-                            pA+(lda*(n-1))+(n+kl), lda);
+                            pA+((size_t)lda*(n-1))+(n+kl), lda);
         }
     }
     // wide rectangular matrix
@@ -104,7 +104,7 @@ void plasma_zgbset(int m, int n, int kl, int ku,
         for(; extraupper > 0; extraupper--)
         {
             cornerJ = m-extraupper;
-            plasma_zlaset(PlasmaGeneral,1,extraupper,0,0,pA+lda*cornerJ,lda+1);
+            plasma_zlaset(PlasmaGeneral,1,extraupper,0,0,pA+(size_t)lda*cornerJ,lda+1);
         }
         // now zero out the right side
         // i: the row that we are zeroing
@@ -117,7 +117,7 @@ void plasma_zgbset(int m, int n, int kl, int ku,
                continue;
             }
             plasma_zlaset(PlasmaGeneral,1,n-(m+blcols),0,0,
-                                          pA+(lda*(m+blcols))+i,lda);
+                                          pA+((size_t)lda*(m+blcols))+i,lda);
         }
     }
 

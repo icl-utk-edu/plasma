@@ -195,8 +195,8 @@ int plasma_zhesv(plasma_enum_t uplo, int n, int nrhs,
     retval = plasma_request_init(&request);
 
     // Initialize data.
-    memset(T.matrix, 0, ldt*n*sizeof(plasma_complex64_t));
-    memset(W.matrix, 0, ldw*nb*sizeof(plasma_complex64_t));
+    memset(T.matrix, 0, (size_t)ldt*n*sizeof(plasma_complex64_t));
+    memset(W.matrix, 0, (size_t)ldw*nb*sizeof(plasma_complex64_t));
     for (int i = 0; i < nb; i++) ipiv[i] = 1+i;
 
     // asynchronous block

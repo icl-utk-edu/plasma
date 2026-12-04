@@ -15,7 +15,7 @@
 #include "core_lapack.h"
 #include "bulge.h"
 
-#define A( i_, j_ ) (A + lda*(j_) + ((i_) - (j_)))
+#define A( i_, j_ ) (A + (size_t)lda*(j_) + ((i_) - (j_)))
 #define V( i_ )     (V + (i_))
 #define tau( i_ )   (tau + (i_))
 

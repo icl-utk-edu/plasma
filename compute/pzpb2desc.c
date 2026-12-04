@@ -20,7 +20,7 @@
 
 #define offset \
     (A.uplo == PlasmaUpper ? A.ku : (A.uplo == PlasmaLower ? 0 : A.ku+A.kl))
-#define bandA(m, n) (&(pA[lda*(A.nb*(n)) + offset + A.mb*((m)-(n))]))
+#define bandA(m, n) (&(pA[(size_t)lda*(A.nb*(n)) + offset + A.mb*((m)-(n))]))
 #define tileA(m, n) ((plasma_complex64_t*)plasma_tile_addr(A, (m), (n)))
 
 /******************************************************************************/

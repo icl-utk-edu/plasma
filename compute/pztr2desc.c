@@ -43,7 +43,7 @@ void plasma_pztr2desc(plasma_complex64_t *pA, int lda,
 
             plasma_core_omp_zlacpy(PlasmaGeneral, PlasmaNoTrans,
                             y2-y1, x2-x1,
-                            &(f77[x1*lda+y1]), lda,
+                            &(f77[(size_t)x1*lda+y1]), lda,
                             &(bdl[x1*A.nb+y1]), ldt,
                             sequence, request);
         }
