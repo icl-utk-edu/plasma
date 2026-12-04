@@ -49,7 +49,7 @@ void plasma_pzdesc2ge(plasma_desc_t A,
             plasma_core_omp_zlacpy(PlasmaGeneral, PlasmaNoTrans,
                             y2-y1, x2-x1,
                             &(bdl[x1*A.nb+y1]), ldt,
-                            &(f77[x1*lda+y1]), lda,
+                            &(f77[(size_t)x1*lda+y1]), lda,
                             sequence, request);
         }
     }

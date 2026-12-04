@@ -266,16 +266,16 @@ void plasma_pzhbtrd_static(
     // Sequential code here so only core 0 will work.
     if (uplo == PlasmaLower) {
         for (int j = 0; j < n - 1; ++j) {
-            D[ j ] = creal( A[ j*lda ] );
-            E[ j ] = creal( A[ j*lda + 1 ] );
+            D[ j ] = creal( A[ (size_t)j*lda ] );
+            E[ j ] = creal( A[ (size_t)j*lda + 1 ] );
         }
-        D[ n-1 ] = creal( A[ (n-1)*lda ] );
+        D[ n-1 ] = creal( A[ (size_t)(n-1)*lda ] );
     }
     else {
         for (int j = 0; j < n - 1; ++j) {
-            D[ j ] = creal( A[ j*lda + nb ] );
-            E[ j ] = creal( A[ j*lda + nb - 1 ] );
+            D[ j ] = creal( A[ (size_t)j*lda + nb ] );
+            E[ j ] = creal( A[ (size_t)j*lda + nb - 1 ] );
         }
-        D[ n-1 ] = creal( A[ (n-1)*lda + nb ] );
+        D[ n-1 ] = creal( A[ (size_t)(n-1)*lda + nb ] );
     }
 }

@@ -102,7 +102,7 @@ static inline void *plasma_tile_addr_general(plasma_desc_t A, int m, int n)
 
     if (mm < lm1)
         if (nn < ln1)
-            offset = A.mb*A.nb*(mm + (size_t)lm1 * nn);
+            offset = (size_t)A.mb*A.nb*(mm + (size_t)lm1 * nn);
         else
             offset = A.A12 + ((size_t)A.mb * (A.gn%A.nb) * mm);
     else
@@ -128,10 +128,10 @@ static inline void *plasma_tile_addr_triangle(plasma_desc_t A, int m, int n)
     if (mm < lm1) {
         if (nn < ln1) {
             if (A.type == PlasmaUpper) {
-                offset = A.mb*A.nb*(mm + (nn * (nn + 1))/2);
+                offset = (size_t)A.mb*A.nb*(mm + ((size_t)nn * (nn + 1))/2);
             }
             else {
-                offset = A.mb*A.nb*((mm - nn) + (nn * (2*lm1 - (nn-1)))/2);
+                offset = (size_t)A.mb*A.nb*((mm - nn) + ((size_t)nn * (2*(size_t)lm1 - (nn-1)))/2);
             }
         }
         else {

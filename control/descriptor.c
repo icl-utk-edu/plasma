@@ -107,8 +107,8 @@ int plasma_desc_triangular_create(plasma_enum_t precision, plasma_enum_t uplo, i
     // Allocate the matrix.
     int lm1 = lm/mb;
     int ln1 = ln/nb;
-    int mnt = (ln1*(1+lm1))/2;
-    size_t size = (size_t)(mnt*mb*nb + (lm * (ln%nb)))*
+    size_t mnt = ((size_t)ln1*(1+lm1))/2;
+    size_t size = (mnt*mb*nb + (size_t)lm * (ln%nb))*
                   plasma_element_size(A->precision);
     A->matrix = malloc(size);
     if (A->matrix == NULL) {
@@ -228,10 +228,10 @@ int plasma_desc_triangular_init(plasma_enum_t precision, plasma_enum_t uplo, voi
     // pointer and offsets
     int lm1 = lm/mb;
     int ln1 = ln/nb;
-    int mnt = (ln1*(1+lm1))/2;
+    size_t mnt = ((size_t)ln1*(1+lm1))/2;
     A->matrix = matrix;
-    A->A21 = (size_t)(mb * nb) * mnt; // only for PlasmaLower
-    A->A12 = (size_t)(mb * nb) * mnt; // only for PlasmaUpper
+    A->A21 = (size_t)mb * nb * mnt; // only for PlasmaLower
+    A->A12 = (size_t)mb * nb * mnt; // only for PlasmaUpper
     A->A22 = (size_t)(lm - lm%mb) * (ln%nb) + A->A12;
 
     // tile parameters

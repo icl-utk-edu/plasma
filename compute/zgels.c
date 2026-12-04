@@ -157,7 +157,7 @@ int plasma_zgels(plasma_enum_t trans,
     if (imin(m, imin(n, nrhs)) == 0) {
         for (int i = 0; i < imax(m, n); i++)
             for (int j = 0; j < nrhs; j++)
-                pB[j*ldb+i] = 0.0;
+                pB[(size_t)j*ldb+i] = 0.0;
         return PlasmaSuccess;
     }
 

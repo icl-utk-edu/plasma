@@ -40,8 +40,8 @@
     }
 
 
-#define AL(m_, n_) (A + nb + lda * (n_) + ((m_)-(n_)))
-#define AU(m_, n_) (A + nb + lda * (n_) + ((m_)-(n_)+nb))
+#define AL(m_, n_) (A + nb + (size_t)lda * (n_) + ((m_)-(n_)))
+#define AU(m_, n_) (A + nb + (size_t)lda * (n_) + ((m_)-(n_)+nb))
 
 //  Parallel bulge chasing column-wise - static scheduling
 
